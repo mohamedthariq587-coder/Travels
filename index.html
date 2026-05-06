@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Hayath Haj & Umrah Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a6b3a;
+    --primary-light: #2d9152;
+    --primary-dark: #0f4525;
+    --gold: #c9a84c;
+    --gold-light: #e8c96b;
+    --gold-dark: #a07c2e;
+    --cream: #faf8f2;
+    --white: #ffffff;
+    --text-dark: #1a1a1a;
+    --text-mid: #444;
+    --text-light: #777;
+    --border: #e8e0cc;
+    --shadow: 0 4px 24px rgba(26,107,58,0.10);
+    --shadow-gold: 0 4px 24px rgba(201,168,76,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── ARABIC PATTERN ── */
+  .pattern-bg {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a6b3a' fill-opacity='0.05'%3E%3Cpath d='M30 0l7.5 12.99L52.5 7.5 45 22.5h15L45 30l15 7.5H45l7.5 15-15-7.5L30 60l-7.5-12.99L7.5 52.5 15 37.5H0L15 30 0 22.5h15L7.5 7.5l15 7.5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ── NAVBAR ── */
+  #navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--white);
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    transition: box-shadow .3s;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 22px;
+    box-shadow: 0 2px 8px rgba(26,107,58,0.2);
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.2;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: var(--gold-dark);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-mid);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all .2s;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--primary);
+    color: var(--white);
+  }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark)) !important;
+    color: var(--white) !important;
+    border-radius: 6px !important;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    width: 26px;
+    height: 2.5px;
+    background: var(--primary-dark);
+    border-radius: 2px;
+    transition: .3s;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0f4525 0%, #1a6b3a 50%, #2d9152 100%);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M40 0l10 17.32L70 10 60 30h20L60 40l20 10H60l10 20-20-10L40 80 30 62.68 10 70 20 50H0L20 40 0 30h20L10 10l20 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-gold-circle {
+    position: absolute;
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.18);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 50px;
+    margin-bottom: 24px;
+    animation: fadeInUp .8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.12;
+    margin-bottom: 16px;
+    animation: fadeInUp .8s ease .1s both;
+  }
+
+  .hero-title span {
+    color: var(--gold-light);
+  }
+
+  .hero-arabic {
+    font-size: 26px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 20px;
+    animation: fadeInUp .8s ease .15s both;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.8;
+    margin-bottom: 36px;
+    max-width: 520px;
+    animation: fadeInUp .8s ease .2s both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    animation: fadeInUp .8s ease .3s both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all .25s;
+    box-shadow: 0 4px 16px rgba(201,168,76,0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.45);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.5);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all .25s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    animation: fadeInUp .8s ease .4s both;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+    letter-spacing: .5px;
+  }
+
+  .hero-card-container {
+    animation: fadeInRight .8s ease .3s both;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 20px;
+    padding: 32px;
+    color: var(--white);
+  }
+
+  .hero-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .package-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pkg-item {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: .2s;
+  }
+
+  .pkg-item:hover { background: rgba(255,255,255,0.13); }
+
+  .pkg-name { font-weight: 600; font-size: 15px; }
+
+  .pkg-dur {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 3px;
+  }
+
+  .pkg-price {
+    text-align: right;
+  }
+
+  .pkg-price-amt {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .pkg-price-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 0; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(26,107,58,0.1);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(26,107,58,0.2);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .section-subtitle {
+    font-size: 16px;
+    color: var(--text-light);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .section-header {
+    margin-bottom: 52px;
+  }
+
+  .section-header.center {
+    text-align: center;
+  }
+
+  .section-header.center .section-subtitle {
+    margin: 0 auto;
+  }
+
+  /* ── HIGHLIGHTS ── */
+  .highlights {
+    background: var(--white);
+  }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .highlight-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 32px 28px;
+    border: 1px solid var(--border);
+    transition: all .3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .highlight-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--gold));
+    transform: scaleX(0);
+    transition: .3s;
+  }
+
+  .highlight-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+  }
+
+  .highlight-card:hover::after {
+    transform: scaleX(1);
+  }
+
+  .highlight-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(26,107,58,0.1), rgba(201,168,76,0.1));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .highlight-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+  }
+
+  .highlight-desc {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ── PACKAGES ── */
+  .packages-section { background: var(--cream); }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .package-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: all .3s;
+    position: relative;
+  }
+
+  .package-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(26,107,58,0.15);
+  }
+
+  .package-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .pkg-header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    padding: 28px 24px;
+    color: var(--white);
+    position: relative;
+  }
+
+  .pkg-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: var(--white);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .pkg-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+
+  .pkg-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .pkg-subtitle { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+  .pkg-body { padding: 24px; }
+
+  .pkg-price-box {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .price-symbol {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .price-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .price-per {
+    font-size: 13px;
+    color: var(--text-light);
+  }
+
+  .pkg-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .pkg-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+
+  .pkg-features li::before {
+    content: '✓';
+    width: 20px;
+    height: 20px;
+    background: rgba(26,107,58,0.1);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .btn-enquire {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: var(--white);
+    padding: 13px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all .25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-enquire:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(26,107,58,0.35);
+  }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 32px 24px;
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: all .3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary-light);
+  }
+
+  .service-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 18px;
+    box-shadow: 0 4px 16px rgba(26,107,58,0.2);
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--cream); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-visual {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    border-radius: 20px;
+    padding: 40px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M30 0l7.5 12.99L52.5 7.5 45 22.5h15L45 30l15 7.5H45l7.5 15-15-7.5L30 60l-7.5-12.99L7.5 52.5 15 37.5H0L15 30 0 22.5h15L7.5 7.5l15 7.5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .about-visual-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    position: relative;
+    color: var(--gold-light);
+  }
+
+  .about-visual-text {
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.8;
+    position: relative;
+    margin-bottom: 28px;
+  }
+
+  .about-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    position: relative;
+  }
+
+  .about-stat {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .about-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .about-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .about-content-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+
+  .about-text {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .mv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .mv-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+  }
+
+  .mv-card.gold { border-left-color: var(--gold); }
+
+  .mv-card-title {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mv-card-text {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--white); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    transition: .3s;
+    position: relative;
+  }
+
+  .testimonial-card:hover { box-shadow: var(--shadow); }
+
+  .quote-icon {
+    font-size: 48px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 12px;
+    font-family: serif;
+  }
+
+  .testimonial-text {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--primary), var(--gold));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary-dark);
+  }
+
+  .author-loc {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .stars { color: var(--gold); font-size: 14px; margin-bottom: 4px; }
+
+  /* ── FAQ ── */
+  .faq-section { background: var(--cream); }
+
+  .faq-grid { max-width: 780px; margin: 0 auto; }
+
+  .faq-item {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: .3s;
+  }
+
+  .faq-item.open { box-shadow: var(--shadow); }
+
+  .faq-question {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--primary-dark);
+    transition: .2s;
+  }
+
+  .faq-question:hover { color: var(--primary); }
+
+  .faq-toggle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(26,107,58,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: .3s;
+    font-weight: 700;
+  }
+
+  .faq-item.open .faq-toggle { background: var(--primary); color: var(--white); transform: rotate(45deg); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+  }
+
+  .faq-item.open .faq-answer { max-height: 200px; }
+
+  .faq-answer-inner {
+    padding: 0 24px 20px;
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--white); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .contact-info-card {
+    background: linear-gradient(160deg, var(--primary-dark), var(--primary));
+    border-radius: 20px;
+    padding: 36px 28px;
+    color: var(--white);
+    position: sticky;
+    top: 100px;
+  }
+
+  .contact-info-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .contact-info-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .contact-detail-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .contact-detail-label {
+    font-size: 11px;
+    color: var(--gold-light);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .contact-detail-value {
+    font-size: 14px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.5;
+  }
+
+  .contact-detail-value a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+  }
+
+  .contact-detail-value a:hover { color: var(--gold-light); }
+
+  .map-embed {
+    margin-top: 24px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+
+  .map-embed iframe {
+    width: 100%;
+    height: 180px;
+    border: none;
+    display: block;
+  }
+
+  /* ── BOOKING FORM ── */
+  .booking-form-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--primary-dark);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .form-desc {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 28px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    background: var(--white);
+    color: var(--text-dark);
+    transition: border .2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26,107,58,0.08);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: var(--white);
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: all .25s;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26,107,58,0.35);
+  }
+
+  .btn-submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .form-success {
+    display: none;
+    background: rgba(26,107,58,0.08);
+    border: 1.5px solid var(--primary);
+    border-radius: 10px;
+    padding: 16px 20px;
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 16px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .form-success.show { display: flex; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 60px 0 24px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 24px;
+  }
+
+  .footer-logo-area .logo-main, .footer-logo-area .logo-sub { color: var(--white) !important; }
+  .footer-logo-area .logo-sub { color: var(--gold-light) !important; opacity: .8; }
+  .footer-logo-area .logo-icon { background: rgba(255,255,255,0.12); }
+
+  .footer-about {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-top: 14px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .2s;
+    text-decoration: none;
+    color: var(--white);
+  }
+
+  .social-btn:hover {
+    background: var(--gold-dark);
+    border-color: var(--gold);
+  }
+
+  .footer-col-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    transition: .2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .footer-links a:hover { color: var(--gold-light); padding-left: 4px; }
+
+  .footer-contact-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+  }
+
+  .footer-contact-item span:first-child { flex-shrink: 0; margin-top: 1px; }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+    width: 58px;
+    height: 58px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    text-decoration: none;
+    animation: waPulse 2s infinite;
+    transition: .2s;
+  }
+
+  .wa-float:hover { transform: scale(1.1); }
+
+  .wa-float svg { width: 30px; height: 30px; fill: white; }
+
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
+    50% { box-shadow: 0 4px 32px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.12); }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── BREADCRUMB ── */
+  .page-header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    padding: 60px 0 50px;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M30 0l7.5 12.99L52.5 7.5 45 22.5h15L45 30l15 7.5H45l7.5 15-15-7.5L30 60l-7.5-12.99L7.5 52.5 15 37.5H0L15 30 0 22.5h15L7.5 7.5l15 7.5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .page-header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .page-header-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    margin-top: 8px;
+    position: relative;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; }
+    .nav-links.open { display: flex; position: absolute; top: 72px; left: 0; right: 0; background: var(--white); padding: 16px 24px; border-top: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,0.1); z-index: 100; }
+    .nav-links.open li { width: 100%; }
+    .nav-links.open a { display: block; padding: 12px; border-radius: 8px; }
+    .hamburger { display: flex; }
+
+    .hero-content { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
+    .hero-card-container { display: none; }
+    .hero-stats { gap: 20px; }
+
+    .highlights-grid { grid-template-columns: 1fr; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-info-card { position: static; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .mv-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; }
+  }
+
+  /* ── WHY CHOOSE US ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 18px;
+  }
+
+  .why-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: .25s;
+  }
+
+  .why-card:hover { box-shadow: var(--shadow); border-color: var(--primary-light); }
+
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: rgba(26,107,58,0.12);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 32px;
+  }
+
+  .why-text-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary-dark);
+    margin-bottom: 5px;
+  }
+
+  .why-text-desc {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showPage('home')">
+      <div class="logo-icon">☪</div>
+      <div class="logo-text">
+        <span class="logo-main">Al Hayath Haj & Umrah</span>
+        <span class="logo-sub">Service since 2021</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+      <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+      <li><a href="#" onclick="showPage('packages')" id="nav-packages">Packages</a></li>
+      <li><a href="#" onclick="showPage('services')" id="nav-services">Services</a></li>
+      <li><a href="#" onclick="showPage('contact')" id="nav-contact" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════ HOME PAGE ══════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-gold-circle"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">☪ Trusted Since 2021 · Tamil Nadu</div>
+        <h1 class="hero-title">Al Hayath Haj &<br><span>Umrah Services</span></h1>
+        <p class="hero-arabic">حج وعمرة بكل ثقة وأمان</p>
+        <p class="hero-desc">Al Hayath Haj & Umrah Service has been guiding pilgrims on their sacred journeys for decades — offering affordable, fully guided packages with complete care from departure to return.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('packages')">🕌 View Packages</button>
+          <button class="btn-outline" onclick="showPage('contact')">📋 Book Now</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">5000+</span>
+            <span class="stat-label">Pilgrims Served</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">30+</span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Trusted Service</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card-container">
+        <div class="hero-card">
+          <div class="hero-card-title">✨ Our Packages</div>
+          <div class="package-preview">
+            <div class="pkg-item">
+              <div>
+                <div class="pkg-name">14-Day Umrah Package</div>
+                <div class="pkg-dur">⏱ 14 Days · All Inclusive</div>
+              </div>
+              <div class="pkg-price">
+                <div class="pkg-price-amt">₹1,10,000</div>
+                <div class="pkg-price-label">per person</div>
+              </div>
+            </div>
+            <div class="pkg-item">
+              <div>
+                <div class="pkg-name">Haj Package (1 Month)</div>
+                <div class="pkg-dur">⏱ 30 Days · Full Haj</div>
+              </div>
+              <div class="pkg-price">
+                <div class="pkg-price-amt">₹1,20,000</div>
+                <div class="pkg-price-label">per person</div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary" style="width:100%;margin-top:20px;justify-content:center" onclick="showPage('contact')">
+            📩 Enquire Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <section class="highlights">
+    <div class="section-inner">
+      <div class="section-header center">
+        <div class="section-tag">Why Choose Us</div>
+        <h2 class="section-title">Serving Your Sacred Journey</h2>
+        <p class="section-subtitle">We handle every detail so you can focus entirely on your spiritual experience.</p>
+      </div>
+      <div class="highlights-grid fade-in">
+        <div class="highlight-card">
+          <div class="highlight-icon">💰</div>
+          <h3 class="highlight-title">Affordable Packages</h3>
+          <p class="highlight-desc">We offer the most competitive prices in the region without compromising on quality, comfort, or the completeness of your pilgrimage journey.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🤝</div>
+          <h3 class="highlight-title">Trusted Service</h3>
+          <p class="highlight-desc">With over 30 years of dedicated service and thousands of satisfied pilgrims, Al Hayath is a name you can trust for your most sacred journey.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">📚</div>
+          <h3 class="highlight-title">Complete Guidance</h3>
+          <p class="highlight-desc">From pre-departure orientation to on-ground guidance in Makkah and Madinah, our experienced team is with you every step of the way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES PREVIEW -->
+  <section class="packages-section">
+    <div class="section-inner">
+      <div class="section-header center">
+        <div class="section-tag">Our Packages</div>
+        <h2 class="section-title">Sacred Journey Packages</h2>
+        <p class="section-subtitle">Choose from our carefully designed Haj and Umrah packages tailored for your comfort and spirituality.</p>
+      </div>
+      <div class="packages-grid fade-in">
+
+        <div class="package-card">
+          <div class="package-badge">Most Popular</div>
+          <div class="pkg-header">
+            <span class="pkg-icon">🕋</span>
+            <div class="pkg-title">14-Day Umrah Package</div>
+            <div class="pkg-subtitle">Standard Umrah with full guidance</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-price-box">
+              <span class="price-symbol">₹</span>
+              <span class="price-main">1,10,000</span>
+              <span class="price-per">/ per person</span>
+            </div>
+            <ul class="pkg-features">
+              <li>Return Flight (Economy Class)</li>
+              <li>4-Star Hotel in Makkah & Madinah</li>
+              <li>Daily Meals (Breakfast + Dinner)</li>
+              <li>AC Transport throughout</li>
+              <li>Umrah Visa Processing</li>
+              <li>Expert Group Guide (Tamil/Urdu)</li>
+              <li>Pre-departure Orientation</li>
+              <li>Ziyarath of Holy Sites</li>
+            </ul>
+            <button class="btn-enquire" onclick="showPage('contact')">📩 Enquire Now →</button>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-badge">Full Haj</div>
+          <div class="pkg-header">
+            <span class="pkg-icon">☪</span>
+            <div class="pkg-title">Haj Package (1 Month)</div>
+            <div class="pkg-subtitle">Complete Haj with all pillars</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-price-box">
+              <span class="price-symbol">₹</span>
+              <span class="price-main">1,20,000</span>
+              <span class="price-per">/ per person</span>
+            </div>
+            <ul class="pkg-features">
+              <li>Return Flight (Economy Class)</li>
+              <li>Hotel Near Haram, Makkah & Madinah</li>
+              <li>All Meals Included (3 times daily)</li>
+              <li>Mina Tent Accommodation</li>
+              <li>Haj Visa & Registration</li>
+              <li>Dedicated Tamil Guide throughout</li>
+              <li>Arafat, Muzdalifah, Mina Coverage</li>
+              <li>Complete Haj Guidance</li>
+            </ul>
+            <button class="btn-enquire" onclick="showPage('contact')">📩 Enquire Now →</button>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="pkg-header">
+            <span class="pkg-icon">🌙</span>
+            <div class="pkg-title">Ramadan Umrah Special</div>
+            <div class="pkg-subtitle">Umrah during the holy month</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-price-box">
+              <span class="price-symbol">₹</span>
+              <span class="price-main">Contact</span>
+              <span class="price-per">for pricing</span>
+            </div>
+            <ul class="pkg-features">
+              <li>Ramadan Special Pricing</li>
+              <li>5-Star Hotel Options Available</li>
+              <li>Iftar & Suhoor Meals</li>
+              <li>Taraweeh Prayer Support</li>
+              <li>Night of Power Special Package</li>
+              <li>Dedicated Team Support</li>
+              <li>Ziyarath Coverage</li>
+              <li>Flexible Departure Dates</li>
+            </ul>
+            <button class="btn-enquire" onclick="showPage('contact')">📩 Enquire Now →</button>
+          </div>
+        </div>
+
+      </div>
+      <div style="text-align:center;margin-top:36px">
+        <button class="btn-primary" onclick="showPage('packages')">View All Packages →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-inner">
+      <div class="section-header center">
+        <div class="section-tag">Testimonials</div>
+        <h2 class="section-title">What Our Pilgrims Say</h2>
+        <p class="section-subtitle">Thousands of satisfied pilgrims have trusted Al Hayath for their sacred journeys.</p>
+      </div>
+      <div class="testimonials-grid fade-in">
+        <div class="testimonial-card">
+          <div class="quote-icon">"</div>
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">Alhamdulillah! Al Hayath made our Umrah trip completely stress-free. The hotel in Makkah was just 200 metres from Haram and the team guide was excellent. Highly recommended!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div>
+              <div class="author-name">Abdul Raheem</div>
+              <div class="author-loc">📍 Tirunelveli</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-icon">"</div>
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">We performed Haj through Al Hayath and the experience was incredible. The Tamil-speaking guide made everything easy to understand. The team was available 24/7 throughout our stay.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">F</div>
+            <div>
+              <div class="author-name">Fathima Begum</div>
+              <div class="author-loc">📍 Viluppuram</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-icon">"</div>
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">Best price in town with no compromise on quality. From visa to return flight, everything was handled perfectly. My family felt so safe and guided throughout the entire journey.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">M</div>
+            <div>
+              <div class="author-name">Mohammed Farooq</div>
+              <div class="author-loc">📍 Chennai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="section-inner">
+      <div class="section-header center">
+        <div class="section-tag">FAQ</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know before booking your sacred journey with us.</p>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">What is included in the Umrah package? <span class="faq-toggle">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Our 14-day Umrah package includes return flights, 4-star hotel accommodation in both Makkah and Madinah, daily meals, Umrah visa, AC transport, and expert Tamil-speaking guidance throughout the journey.</div></div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">How early should I book? <span class="faq-toggle">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">We recommend booking at least 2–3 months in advance for Umrah, and 6–12 months in advance for Haj due to limited quota. For Ramadan packages, early booking is essential as spots fill up quickly.</div></div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">Do you provide a Tamil-speaking guide? <span class="faq-toggle">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes! All our packages include a dedicated Tamil and Urdu-speaking guide who is experienced in Haj and Umrah rituals. The guide will be available throughout your stay to assist you at all times.</div></div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">Is the price per person or per couple? <span class="faq-toggle">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">All prices listed are per person. Group discounts may be available for families or groups of 5 or more travelling together. Please contact us to discuss group pricing options.</div></div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">What documents do I need? <span class="faq-toggle">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">You will need a valid Indian passport (minimum 6 months validity), passport-size photographs, vaccination certificate (meningitis vaccine required), and NIC documents. We will assist you with all visa and documentation requirements.</div></div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">Can I pay in instalments? <span class="faq-toggle">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes, we offer flexible payment plans. A booking deposit is required to confirm your slot, with the balance payable before departure. Contact our team on WhatsApp to discuss payment options suitable for you.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════════ ABOUT PAGE ══════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-header">
+    <h1 class="page-header-title">About Us</h1>
+    <p class="page-header-sub">Your trusted partner for Haj & Umrah since 1994</p>
+  </div>
+
+  <section class="about-section">
+    <div class="section-inner">
+      <div class="about-grid fade-in">
+        <div class="about-visual">
+          <h3 class="about-visual-title">Al Hayath Haj & Umrah Service</h3>
+          <p class="about-visual-text">
+            Established in 1994, Al Hayath has been the most trusted name in Haj and Umrah services across Tamil Nadu. With offices in both Tirunelveli and Viluppuram, we have served thousands of pilgrims across the state, offering them the most organized, affordable, and spiritually fulfilling journeys to the holy lands.
+          </p>
+          <div class="about-stats-grid">
+            <div class="about-stat">
+              <div class="about-stat-num">30+</div>
+              <div class="about-stat-label">Years of Service</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-num">5000+</div>
+              <div class="about-stat-label">Pilgrims Guided</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-num">2</div>
+              <div class="about-stat-label">Office Locations</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-num">100%</div>
+              <div class="about-stat-label">Trusted Reviews</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-content">
+          <div class="section-tag">Our Story</div>
+          <h2 class="about-content-title">Guiding Pilgrims Since 1994 with Care & Trust</h2>
+          <p class="about-text">Al Hayath Haj & Umrah Service was founded with one core purpose — to make the sacred journey of Haj and Umrah accessible, affordable, and spiritually enriching for every Muslim in Tamil Nadu.</p>
+          <p class="about-text">Over three decades, we have built a reputation for reliability, transparency, and heartfelt service. Our team of experienced professionals handles every aspect of your journey — from documentation and visa processing to accommodation, transport, and on-ground guidance in Makkah and Madinah.</p>
+          <p class="about-text">We are proud to serve pilgrims from Tirunelveli, Viluppuram, and across Tamil Nadu, providing them a journey they will cherish for a lifetime, Insha'Allah.</p>
+          <div class="mv-grid">
+            <div class="mv-card">
+              <div class="mv-card-title">🎯 Our Mission</div>
+              <div class="mv-card-text">To provide affordable, well-organized Haj and Umrah packages with complete guidance, ensuring every pilgrim has a safe and spiritually fulfilling journey.</div>
+            </div>
+            <div class="mv-card gold">
+              <div class="mv-card-title">👁 Our Vision</div>
+              <div class="mv-card-text">To be the most trusted Haj and Umrah service provider in Tamil Nadu, accessible to every Muslim family regardless of economic background.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--white);padding:70px 0">
+    <div class="section-inner">
+      <div class="section-header center">
+        <div class="section-tag">Why Choose Us</div>
+        <h2 class="section-title">What Sets Us Apart</h2>
+      </div>
+      <div class="why-grid fade-in">
+        <div class="why-card"><div class="why-num">01</div><div><div class="why-text-title">30+ Years Experience</div><div class="why-text-desc">Decades of experience means we know every detail of organizing the perfect pilgrimage.</div></div></div>
+        <div class="why-card"><div class="why-num">02</div><div><div class="why-text-title">Tamil-Speaking Guide</div><div class="why-text-desc">Dedicated Tamil and Urdu guides for comfortable, clear communication throughout.</div></div></div>
+        <div class="why-card"><div class="why-num">03</div><div><div class="why-text-title">Best Pricing</div><div class="why-text-desc">Competitive pricing with complete transparency — no hidden costs ever.</div></div></div>
+        <div class="why-card"><div class="why-num">04</div><div><div class="why-text-title">End-to-End Service</div><div class="why-text-desc">From visa to return flight, every aspect of your journey is handled by us.</div></div></div>
+        <div class="why-card"><div class="why-num">05</div><div><div class="why-text-title">24/7 Support</div><div class="why-text-desc">Our team is available around the clock to assist you during your stay in Saudi Arabia.</div></div></div>
+        <div class="why-card"><div class="why-num">06</div><div><div class="why-text-title">Licensed & Registered</div><div class="why-text-desc">Fully licensed travel agency registered with all applicable authorities in India.</div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ PACKAGES PAGE ══════════════════ -->
+<div id="page-packages" class="page">
+  <div class="page-header">
+    <h1 class="page-header-title">Our Packages</h1>
+    <p class="page-header-sub">Affordable Haj & Umrah packages starting from ₹1,10,000</p>
+  </div>
+
+  <section class="packages-section" style="padding-top:70px">
+    <div class="section-inner">
+      <div class="section-header center">
+        <div class="section-tag">Sacred Journey Packages</div>
+        <h2 class="section-title">Choose Your Perfect Package</h2>
+        <p class="section-subtitle">All packages include flights, accommodation, meals, visa, transport, and expert guidance.</p>
+      </div>
+      <div class="packages-grid fade-in">
+
+        <div class="package-card">
+          <div class="package-badge">Most Popular</div>
+          <div class="pkg-header">
+            <span class="pkg-icon">🕋</span>
+            <div class="pkg-title">14-Day Umrah Package</div>
+            <div class="pkg-subtitle">Standard Umrah with full guidance</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-price-box">
+              <span class="price-symbol">₹</span><span class="price-main">1,10,000</span><span class="price-per">/ per person</span>
+            </div>
+            <ul class="pkg-features">
+              <li>Return Flight (Economy Class)</li>
+              <li>4-Star Hotel in Makkah & Madinah</li>
+              <li>Daily Meals (Breakfast + Dinner)</li>
+              <li>AC Transport throughout</li>
+              <li>Umrah Visa Processing</li>
+              <li>Expert Group Guide (Tamil/Urdu)</li>
+              <li>Pre-departure Orientation</li>
+              <li>Ziyarath of Holy Sites</li>
+            </ul>
+            <button class="btn-enquire" onclick="showPage('contact')">📩 Enquire Now →</button>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-badge">Full Haj</div>
+          <div class="pkg-header">
+            <span class="pkg-icon">☪</span>
+            <div class="pkg-title">Haj Package (1 Month)</div>
+            <div class="pkg-subtitle">Complete Haj with all pillars</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-price-box">
+              <span class="price-symbol">₹</span><span class="price-main">1,20,000</span><span class="price-per">/ per person</span>
+            </div>
+            <ul class="pkg-features">
+              <li>Return Flight (Economy Class)</li>
+              <li>Hotel Near Haram, Makkah & Madinah</li>
+              <li>All Meals Included (3 times daily)</li>
+              <li>Mina Tent Accommodation</li>
+              <li>Haj Visa & Registration</li>
+              <li>Dedicated Tamil Guide throughout</li>
+              <li>Arafat, Muzdalifah, Mina Coverage</li>
+              <li>Complete Haj Guidance</li>
+            </ul>
+            <button class="btn-enquire" onclick="showPage('contact')">📩 Enquire Now →</button>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="pkg-header">
+            <span class="pkg-icon">🌙</span>
+            <div class="pkg-title">Ramadan Umrah Special</div>
+            <div class="pkg-subtitle">Perform Umrah in the holy month</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-price-box">
+              <span class="price-symbol" style="font-size:14px">Contact</span><span class="price-per" style="margin-left:4px">for pricing</span>
+            </div>
+            <ul class="pkg-features">
+              <li>Ramadan Special Pricing Available</li>
+              <li>5-Star Hotel Options Available</li>
+              <li>Iftar & Suhoor Meals Included</li>
+              <li>Taraweeh Prayer Guidance</li>
+              <li>Laylat-ul-Qadr Special Package</li>
+              <li>Dedicated Support Team</li>
+              <li>All Ziyarath Covered</li>
+              <li>Flexible Departure Dates</li>
+            </ul>
+            <button class="btn-enquire" onclick="showPage('contact')">📩 Enquire Now →</button>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="pkg-header">
+            <span class="pkg-icon">👨‍👩‍👧‍👦</span>
+            <div class="pkg-title">Family Umrah Package</div>
+            <div class="pkg-subtitle">Special rates for families</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-price-box">
+              <span class="price-symbol" style="font-size:14px">Contact</span><span class="price-per" style="margin-left:4px">for group pricing</span>
+            </div>
+            <ul class="pkg-features">
+              <li>Group Discounts Available</li>
+              <li>Family Rooms in 4-Star Hotels</li>
+              <li>Child-Friendly Arrangements</li>
+              <li>Dedicated Family Coordinator</li>
+              <li>All Meals Included</li>
+              <li>Complete Visa Handling</li>
+              <li>Customisable Itinerary</li>
+              <li>Travel Insurance Options</li>
+            </ul>
+            <button class="btn-enquire" onclick="showPage('contact')">📩 Enquire Now →</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ SERVICES PAGE ══════════════════ -->
+<div id="page-services" class="page">
+  <div class="page-header">
+    <h1 class="page-header-title">Our Services</h1>
+    <p class="page-header-sub">Comprehensive support from start to finish for your sacred journey</p>
+  </div>
+
+  <section class="services-section" style="padding-top:70px">
+    <div class="section-inner">
+      <div class="section-header center">
+        <div class="section-tag">What We Offer</div>
+        <h2 class="section-title">Complete Pilgrimage Services</h2>
+        <p class="section-subtitle">We handle every aspect so your focus remains on worship and spirituality.</p>
+      </div>
+      <div class="services-grid fade-in">
+        <div class="service-card">
+          <div class="service-icon">📋</div>
+          <h3 class="service-title">Visa Processing</h3>
+          <p class="service-desc">Complete Haj and Umrah visa processing handled by our expert team. We manage all documentation, applications, and approvals on your behalf.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">✈️</div>
+          <h3 class="service-title">Flight Booking</h3>
+          <p class="service-desc">Return flights booked from major Indian cities to Jeddah/Madinah. Economy and business class options available with reputable airlines.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏨</div>
+          <h3 class="service-title">Accommodation</h3>
+          <p class="service-desc">4-star and 5-star hotels in Makkah near Haram and in Madinah near Masjid Nabawi. Comfortable, clean, and conveniently located.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🚌</div>
+          <h3 class="service-title">Local Transport</h3>
+          <p class="service-desc">Air-conditioned coaches for all transfers — airport to hotel, inter-city travel, and all Ziyarath (holy site visit) excursions.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🍽️</div>
+          <h3 class="service-title">Meals & Catering</h3>
+          <p class="service-desc">Halal Indian and South Indian cuisine meals provided daily. Breakfast and dinner included in standard packages; all meals in Haj and Ramadan packages.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🧭</div>
+          <h3 class="service-title">Guided Support</h3>
+          <p class="service-desc">Experienced Tamil-speaking guides who explain each ritual step-by-step. Pre-departure orientation sessions and 24/7 on-ground support.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📝</div>
+          <h3 class="service-title">Documentation Help</h3>
+          <p class="service-desc">Assistance with passport applications, vaccination certificates, identity documents, and all other paperwork required for travel.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🕌</div>
+          <h3 class="service-title">Ziyarath Tours</h3>
+          <p class="service-desc">Organised visits to all significant historical and spiritual sites in Makkah and Madinah, guided with historical and Islamic context.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ CONTACT PAGE ══════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-header">
+    <h1 class="page-header-title">Book / Contact Us</h1>
+    <p class="page-header-sub">Submit your enquiry and our team will respond within 24 hours</p>
+  </div>
+
+  <section class="contact-section" style="padding-top:70px">
+    <div class="section-inner">
+      <div class="contact-grid">
+
+        <!-- Contact Info -->
+        <div class="contact-info-card">
+          <h3 class="contact-info-title">Get In Touch</h3>
+          <p class="contact-info-desc">Contact us via phone, WhatsApp, or email. We are happy to answer your questions and help you choose the right package.</p>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">Office 1 — Tirunelveli</div>
+              <div class="contact-detail-value">27/1, Gnaniarppa Periya Theru,<br>Melappalayam, Tirunelveli – 627 005</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">Office 2 — Viluppuram</div>
+              <div class="contact-detail-value">13/17, Raja Nagar, Ragavenpettai,<br>Viluppuram – 605 103</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div>
+              <div class="contact-detail-label">Phone Numbers</div>
+              <div class="contact-detail-value">
+                <a href="tel:+919655371713">96553 71713</a><br>
+                <a href="tel:+919994747812">99947 47812</a><br>
+                <a href="tel:+916379029009">63790 29009</a><br>
+                <a href="tel:+918608724931">86087 24931</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📧</div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value">
+                <a href="mailto:rktravel1994@gmail.com">rktravel1994@gmail.com</a><br>
+                <a href="mailto:aadhambasha81@gmail.com">aadhambasha81@gmail.com</a><br>
+                <a href="mailto:mohamedthariq113@gmail.com">mohamedthariq113@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">💬</div>
+            <div>
+              <div class="contact-detail-label">WhatsApp</div>
+              <div class="contact-detail-value">
+                <a href="https://wa.me/918608724931" target="_blank">+91 86087 24931</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-embed">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3944.6235!2d77.7012!3d8.7139!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOMKwNDInNTAuMCJOIDc3wrA0MicwNC4zIkU!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
+              allowfullscreen=""
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="booking-form-card">
+          <h3 class="form-title">📋 Enquiry / Booking Form</h3>
+          <p class="form-desc">Fill the form below and our team will contact you within 24 hours. Fields marked * are required.</p>
+          <div class="form-grid" id="bookingForm">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="f-name" placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="f-phone" placeholder="10-digit mobile number" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="f-email" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label>City *</label>
+              <input type="text" id="f-city" placeholder="Your city" />
+            </div>
+            <div class="form-group">
+              <label>Select Package *</label>
+              <select id="f-package">
+                <option value="">-- Select a Package --</option>
+                <option value="umrah-14">14-Day Umrah Package – ₹1,10,000</option>
+                <option value="haj-1month">Haj Package (1 Month) – ₹1,20,000</option>
+                <option value="ramadan">Ramadan Umrah Special</option>
+                <option value="family">Family Umrah Package</option>
+                <option value="other">Other / Not Sure Yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred Travel Date</label>
+              <input type="date" id="f-date" />
+            </div>
+            <div class="form-group">
+              <label>Number of Persons</label>
+              <select id="f-persons">
+                <option value="1">1 Person</option>
+                <option value="2">2 Persons</option>
+                <option value="3">3 Persons</option>
+                <option value="4">4 Persons</option>
+                <option value="5+">5 or More</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>How Did You Hear About Us?</label>
+              <select id="f-source">
+                <option value="">-- Select --</option>
+                <option>Referral / Friend</option>
+                <option>WhatsApp</option>
+                <option>Google Search</option>
+                <option>Banner / Pamphlet</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Message / Special Requirements</label>
+              <textarea id="f-message" placeholder="Any questions, special needs, or additional information..."></textarea>
+            </div>
+            <div class="form-group full">
+              <button class="btn-submit" id="submitBtn" onclick="submitForm()">
+                📩 Submit Enquiry
+              </button>
+            </div>
+            <div class="form-success full" id="formSuccess">
+              ✅ Your enquiry has been submitted successfully! Our team will contact you within 24 hours on your provided phone/email. JazakAllah Khair!
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-logo-area">
+        <div class="nav-logo" style="margin-bottom:0">
+          <div class="logo-icon">☪</div>
+          <div class="logo-text">
+            <span class="logo-main" style="color:white">Al Hayath Haj & Umrah</span>
+            <span class="logo-sub" style="color:rgba(255,255,255,0.6)">Service since 1994</span>
+          </div>
+        </div>
+        <p class="footer-about">Trusted Haj & Umrah service provider from Tamil Nadu, serving thousands of pilgrims across India. Your sacred journey is our sacred responsibility.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="https://wa.me/918608724931" target="_blank" title="WhatsApp">💬</a>
+          <a class="social-btn" href="mailto:rktravel1994@gmail.com" title="Email">📧</a>
+          <a class="social-btn" href="tel:+919655371713" title="Call">📞</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">🏠 Home</a></li>
+          <li><a onclick="showPage('about')">ℹ️ About Us</a></li>
+          <li><a onclick="showPage('packages')">🕋 Packages</a></li>
+          <li><a onclick="showPage('services')">🌟 Services</a></li>
+          <li><a onclick="showPage('contact')">📋 Book Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Our Packages</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('packages')">14-Day Umrah – ₹1,10,000</a></li>
+          <li><a onclick="showPage('packages')">Haj Package – ₹1,20,000</a></li>
+          <li><a onclick="showPage('packages')">Ramadan Umrah Special</a></li>
+          <li><a onclick="showPage('packages')">Family Packages</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-list">
+          <div class="footer-contact-item"><span>📞</span><span>96553 71713<br>99947 47812<br>63790 29009<br>86087 24931</span></div>
+          <div class="footer-contact-item"><span>📧</span><span>rktravel1994@gmail.com<br>mohamedthariq113@gmail.com</span></div>
+          <div class="footer-contact-item"><span>📍</span><span>Melappalayam, Tirunelveli – 627 005<br>Ragavenpettai, Viluppuram – 605 103</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Al Hayath Haj & Umrah Service. All Rights Reserved.</span>
+      <span>Made with ❤️ for our pilgrims</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a class="wa-float" href="https://wa.me/918608724931?text=Assalamu%20Alaikum%2C%20I%20am%20interested%20in%20your%20Haj%2FUmrah%20packages.%20Please%20provide%20more%20details." target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // ── PAGE NAVIGATION ──
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    const navEl = document.getElementById('nav-' + page);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('navLinks').classList.remove('open');
+    observeFadeIns();
+  }
+
+  // ── HAMBURGER ──
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // ── FAQ ──
+  function toggleFaq(el) {
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  }
+
+  // ── FORM SUBMIT ──
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const city = document.getElementById('f-city').value.trim();
+    const pkg = document.getElementById('f-package').value;
+
+    if (!name) { alert('Please enter your full name.'); return; }
+    if (!phone || !/^[6-9]\d{9}$/.test(phone)) { alert('Please enter a valid 10-digit Indian mobile number.'); return; }
+    if (!city) { alert('Please enter your city.'); return; }
+    if (!pkg) { alert('Please select a package.'); return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Submitting...';
+
+    // Simulate submission (replace with actual backend/Firebase)
+    setTimeout(() => {
+      btn.innerHTML = '✅ Submitted!';
+      document.getElementById('formSuccess').classList.add('show');
+
+      // WhatsApp notification to admin
+      const msg = encodeURIComponent(
+        `*New Enquiry – Al Hayath Haj & Umrah*\n\n` +
+        `*Name:* ${name}\n` +
+        `*Phone:* ${phone}\n` +
+        `*City:* ${city}\n` +
+        `*Package:* ${document.getElementById('f-package').options[document.getElementById('f-package').selectedIndex].text}\n` +
+        `*Travel Date:* ${document.getElementById('f-date').value || 'Not specified'}\n` +
+        `*Persons:* ${document.getElementById('f-persons').value}\n` +
+        `*Message:* ${document.getElementById('f-message').value || 'None'}`
+      );
+      window.open(`https://wa.me/918608724931?text=${msg}`, '_blank');
+
+      setTimeout(() => {
+        ['f-name','f-phone','f-email','f-city','f-date','f-message'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('f-package').value = '';
+        btn.disabled = false;
+        btn.innerHTML = '📩 Submit Enquiry';
+      }, 4000);
+    }, 1200);
+  }
+
+  // ── FADE IN OBSERVER ──
+  function observeFadeIns() {
+    setTimeout(() => {
+      const els = document.querySelectorAll('.page.active .fade-in');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(el => obs.observe(el));
+    }, 50);
+  }
+
+  // Init
+  observeFadeIns();
+</script>
+</body>
+</html>
